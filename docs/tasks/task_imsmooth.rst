@@ -72,9 +72,10 @@ Description
    image will also have multiple beams that vary with spectral
    channel and/or polarization).
    
-  .. rubric:: Subpixel convolution
-   if *targetres=True* and the difference
-   Gaussian needed is less than 2 pixels on any of the axes, the it is highly
+   .. rubric:: Subpixel convolution
+
+   If *targetres=True* and the difference
+   Gaussian needed is less than 2 pixels on any of the axes, then it is highly
    recommended that the user regrid the input image to a smaller pixel size.
    Otherwise the flux density in the final image may not be accurate to the
    close to subpixel difference requested. Now if that condition arise, imsmooth
