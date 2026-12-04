@@ -1,4 +1,4 @@
-82941bcdd6ac17a06eecbc15a648a3feee931033 (HEAD, origin/master, origin/HEAD, master)
+82941bcdd6ac17a06eecbc15a648a3feee931033 (HEAD, tag: 6.8.0.7, origin/master, origin/HEAD, master)
 1031b29dac59d3a1838f0a02f09e5bab9187670a
 c8fbcb903aa6ea698105b4c563602221f862885b (tag: CAS-14953-1, tag: 6.8.0.6, origin/CAS-14953)
 61d9a2aec9b4251b87a82271936d570967f020bb (tag: 6.8.0.5)
