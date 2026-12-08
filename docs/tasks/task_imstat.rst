@@ -22,9 +22,10 @@ Description
       `this chapter <../../notebooks/image_analysis.html#Region-Files>`__ on region files
       for more information.
 
-   .. warning:: **Alert:** When peak values are repeated in multiple positions in the region
-      evaluated, diffrent minpos and maxpos positions may be reported depending on the environment 
-      CASA is run.
+   .. warning:: **Alert:** Since imstat uses multi-threading in some of statistics calculation, 
+      when peak values are repeated in multiple positions in the region
+      evaluated, diffrent minpos and maxpos positions may be reported depending on the state of 
+      multi-threading. 
 
    For directed output, run as:
 
