@@ -100,6 +100,10 @@ Description
    alternative channel mode that does not force an equidistant grid,
    which is faster to process.
 
+   The *nchan* sub-parameter gives the number of channels in the
+   output spw. When set to -1 (the default), all the input channels
+   are used.
+
    The *start* sub-parameter gives the first channel to use in the
    output spw (depending on the *mode*). When *mode='channel'*,
    *start* means the first channel in the input spw to use when
@@ -115,13 +119,37 @@ Description
    the value of the *width* parameter can be "4" (mode="channel"),
    "-1.0km/s" (mode="velocity"), or "1.0kHz" (mode="frequency").
 
-   .. warning:: **NOTE**: **mstransform** will only shift spws with channel
-      widths of the same sign in a single operation. If you are
-      regridding spws with mixed positive and negative channel
-      widths, you should run this task separated for each group of
-      spws. You can verify the channel widths for your MS using
-      **listobs** for example, and looking at the SPW table, column
-      ChanWidth.
+   Each of *nchan*, *start*, and *width* can be given either as a
+   single value, applied to all the selected spws, or as a dictionary
+   keyed by input SPW ID, with one entry for each spw that needs a
+   value different from the default value. The keys are input SPW
+   IDs, given as integers or strings, and the values have the same
+   type and units as the single value for the respective parameter.
+   For example:
+
+   ::
+
+      nchan={'17': 2048, '19': 2048, '25': 128}
+      start={'17': '218250351541.21094Hz', '25': '231512254200.0Hz'}
+      width={'17': '-30517.578125Hz', '25': '15625000.0Hz'}
+
+   SPWs that are not present in a dictionary use the parameter default:
+   -1 (all input channels) for *nchan* in every mode; 0 and 1 for
+   *start* and *width* in channel mode; and the start and channel width
+   of the input spw for *start* and *width* in velocity or frequency
+   mode. An empty dictionary is allowed and means that all spws use the
+   default. This makes it possible to regrid selected spws with
+   different numbers of channels, starts, and widths, including mixed
+   positive and negative channel widths, in a single call.
+
+   .. warning:: **NOTE**: When *width* is a single value, **mstransform**
+      will only shift spws with channel widths of the same sign in a
+      single operation. If you are regridding spws with mixed positive
+      and negative channel widths with a single *width* value, you
+      should run this task separated for each group of spws. Giving
+      *width* as a per-SPW dictionary avoids this limitation. You can
+      verify the channel widths for your MS using **listobs** for
+      example, and looking at the SPW table, column ChanWidth.
 
    It is possible to separate the spectral windows into a given
    number of spws. This is achieved with the sub-parameter *nspw*,
@@ -131,6 +159,11 @@ Description
    create a regular grid of spws in the output MS. If *nchan* is set,
    it will refer to the number of output channels in each of the
    separated spws.
+
+   .. note:: **NOTE**: Per-SPW dictionaries for *nchan*, *start*, or
+      *width* cannot be used together with *combinespws=True* or
+      *nspw > 1*, because those options combine and renumber the
+      spectral windows.
 
 
    .. rubric:: Time averaging: *timeaverage*
@@ -263,6 +296,40 @@ Examples
                   outputvis='test2.ms', datacolumn='DATA', combinespws=True,
                   regridms=True, mode='frequency', nchan=21, start='229587.0MHz',
                   width='1600kHz', phasecenter="J2000 18h25m56.09 -12d04m28.20")
+
+   Regrid several spws independently in a single call, giving a
+   different number of channels, start, and width for each spw. Note
+   that the widths can have different signs, as for spw 17 to 21
+   whose frequencies decrease:
+
+   ::
+
+      mstransform(vis='uid___A002_X1344b1c_X2a6db.ms',
+                  outputvis='targets.ms', field='10',
+                  spw='17,19,21,23,25', datacolumn='data',
+                  regridms=True, mode='frequency', outframe='LSRK',
+                  nchan={'17': 2048, '19': 2048, '21': 2048,
+                         '23': 2048, '25': 128},
+                  start={'17': '218250351541.21094Hz',
+                         '19': '219588573841.21094Hz',
+                         '21': '220426841041.21094Hz',
+                         '23': '230410748135.15625Hz',
+                         '25': '231512254200.0Hz'},
+                  width={'17': '-30517.578125Hz',
+                         '19': '-30517.578125Hz',
+                         '21': '-30517.578125Hz',
+                         '23': '122070.3125Hz',
+                         '25': '15625000.0Hz'})
+
+   Only spw 1 is given a different number of channels; spw 3 is not in
+   the dictionary and keeps all its input channels (the *nchan*
+   default, -1):
+
+   ::
+
+      mstransform(vis='Four_ants.ms', outputvis='myspw.ms',
+                  spw='1,3', regridms=True, mode='channel',
+                  nchan={'1': 8}, start=0, width=1)
 
    Apply Hanning smoothing to an MS:
 
