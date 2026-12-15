@@ -22,11 +22,11 @@ Description
       `this chapter <../../notebooks/image_analysis.html#Region-Files>`__ on region files
       for more information.
 
-   .. warning:: **Alert:** Since imstat uses multi-threading for certain statistical calculations, 
+   .. warning:: **Alert:** Since imstat uses multithreading for certain statistical calculations, 
       the reported *minpos*/*minposf*  and *maxpos*/*maxposf* coordinates depend on the thread execution order when 
       the identical extrema occur in multiple locations within the evaulated region. The extrema-finding
       algorithm records the first encounter of a extremum. For this reason, you may get different results
-      in these values by running casa (by default uses multithreading) or mpicasa (by default multithreading is 
+      in these values by running *casa* (by default uses multithreading) or *mpicasa* (by default multithreading is 
       turned off, i.e. OPT_NUM_THREADS=1) even on the same environment.  (See also `this chanpter <../../notebooks/parallel-processing.html#Advanced:-Multiprocessing-and-Multithreading>`__ )
 
    For directed output, run as:
