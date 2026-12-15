@@ -27,7 +27,7 @@ Description
       the identical extrema occur in multiple locations within the evaulated region. The extrema-finding
       algorithm records the first encounter of a extremum. For this reason, you may get different results
       in these values by running casa (by default uses multithreading) or mpicasa (by default multithreading is 
-      turned off, i.e. OPT_NUM_THREADS=1) on the same environment.  (See also `this chanpter <../../notebooks/parallel-processing.html#Advanced:-Multiprocessing-and-Multithreading>`__ )
+      turned off, i.e. OPT_NUM_THREADS=1) even on the same environment.  (See also `this chanpter <../../notebooks/parallel-processing.html#Advanced:-Multiprocessing-and-Multithreading>`__ )
 
    For directed output, run as:
 
