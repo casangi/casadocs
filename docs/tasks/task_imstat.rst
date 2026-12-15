@@ -23,7 +23,7 @@ Description
       for more information.
 
    .. warning:: **Alert:** Since imstat uses multithreading for certain statistical calculations, 
-      the reported *minpos*/*minposf*  and *maxpos*/*maxposf* coordinates depend on the thread execution order when 
+      the reported *minpos*/*minposf* and *maxpos*/*maxposf* coordinates depend on the thread execution order when 
       the identical extrema occur in multiple locations within the evaulated region. The extrema-finding
       algorithm records the first encounter of a extremum. For this reason, you may get different results
       in these values by running *casa* (by default uses multithreading) or *mpicasa* (by default multithreading is 
