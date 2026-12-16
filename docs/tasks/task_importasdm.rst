@@ -38,12 +38,50 @@ Description
       -  "0:1;1:2~6,8;2:,3:24~30"
       -  "1,2"
       -  "3:"
-   
-   -  are all valid values for the selection. The "3:" selector will
+         
+      are all valid values for the selection. The "3:" selector will
       be interpreted as ’all the scans of the exec block 3’. A scan
       index or a scan index range not preceded by an exec block index
       will be interpreted as ’all the scans with such indexes in all
       the exec blocks’. By default, all the scans are considered.
+      
+   -  If the parameter *spws* is set, then **importasdm** selects binary
+      data (BDFs) that contain the selected spectral windows. Note that
+      selection is done using MeasurementSet SPECTRAL_WINDOW_ID values
+      which may not be the same as the spectralWindowId values found in
+      the ASDM. The full SPECTRAL_WINDOW table is always filled even if
+      only some spectral windows are selected. The *get_spwid_filled* method of the
+      sdm `tool <../../api/casatools.rst>`__
+      can be used to get a list of spectralWindowId Tag values
+      associated with each row (SPECTRAL_WINDOW_ID) in the MeasurementSet
+      for a specific ASDM.
+
+      **NOTE**: All spectral windows found in the selected BDFs are
+      filled, including spectral windows not explicitly selected.
+
+      The *spws* can be a single integer, a list of integers, a list of strings
+      or a comma separated list of values contained in a string. A string
+      value can indicate a range of spectral windows using the "~"
+      character, for example:
+      
+      -  -1 selects all spectral windows (as does [-1], "-1", [], "" and None)
+      -  "2,9,12" selects spectral windows 2, 9 and 12 as does [2,9,12]
+      -  "2~5" selects spectral windows 2 through 5, inclusive
+      -  "~3" selects all spectral windows from 0 through 3
+      -  "12~" selects all spectral windows from 12 through the highest
+         spectral window for that MS without needing to know what that upper
+         value is
+      -  "2,4,6,8~" selects spectral windows 2, 4, 6, and all spectral windows
+         from 8 through the highest value for this ASDM.
+         
+      A value of "~" by iteself is an error. Only integer values are allowed
+      apart form the range changer and the comma that can separate allowed
+      values in a string.
+      
+      Spectral windows do not need to be sorted and multiple ranges are allowed
+      Any overlapping ranges or duplicate spectral windows are resolved when
+      the selection happens during the fill.
+         
    -  When *process_flags=True*, the task will create online flags
       based on the Flag.xml, Antenna.xml and SpectralWindow.xml files
       and copy them to the *FLAG_CMD* sub-table of the MS. The flags
