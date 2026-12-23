@@ -165,6 +165,41 @@ Description
       *nspw > 1*, because those options combine and renumber the
       spectral windows.
 
+   The phase center used in the spectral coordinate transformation is
+   given by *phasecenter*, either as a field ID or as a direction
+   string. It can also be given as a dictionary keyed by input field
+   ID, with one entry for each field whose phase center differs from
+   its own. The keys are input field IDs, given as integers or strings;
+   the values are input field IDs, meaning the center of that field, or
+   direction strings. For example:
+
+   ::
+
+      phasecenter={2: 3, 3: 'J2000 19h30m00 -40d00m00'}
+
+   Fields that are not present in the dictionary use their own center
+   from the FIELD subtable, which is also the default when *phasecenter*
+   itself is not given. An empty dictionary means that all fields use
+   their own center, and an empty string, as the scalar value or as a
+   dictionary entry, selects the field's own center.
+
+   When several fields are selected, the output SPW grid is built from
+   the first selected field. Set *nchan*, *start* and *width* explicitly
+   if the grid must cover all sources.
+
+   With *outframe='SOURCE'*, every selected field must have a GEO
+   ephemeris radial velocity in the FIELD subtable, because each field is
+   transformed to its own rest frame. Fields without an ephemeris, or
+   with a different radial velocity reference, cause the task to stop.
+   Use a common frame such as LSRK or BARY for those fields, or select
+   only the ephemeris targets. Each field is corrected using its own
+   radial velocity. All fields share one output rest-frequency axis,
+   which is anchored to the first selected field; the per-SPW *nchan*,
+   *start* and *width* can be given explicitly to define a grid that
+   covers all sources. When the selected fields have different radial
+   velocities, **mstransform** reports the spread, as INFO if the grid
+   was given explicitly and as a WARN otherwise.
+
 
    .. rubric:: Time averaging: *timeaverage*
 
